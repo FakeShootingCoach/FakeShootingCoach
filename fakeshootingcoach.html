@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FakeShootingCoach</title>
+  <meta name="description" content="FakeShootingCoach — nowoczesna strona trenera strzelectwa z ofertą, cennikiem i kontaktem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+      --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.5rem; --radius-full: 9999px;
+      --color-bg: #07070b;
+      --color-surface: #101019;
+      --color-surface-2: #141421;
+      --color-surface-offset: #1c1c2d;
+      --color-border: rgba(255,255,255,0.1);
+      --color-text: #f5f7ff;
+      --color-text-muted: #b7bdd3;
+      --color-text-faint: #787f97;
+      --color-primary: #22f0ff;
+      --color-primary-hover: #7bf6ff;
+      --color-secondary: #ff2bd6;
+      --color-lime: #b8ff2c;
+      --shadow-sm: 0 8px 24px rgba(34,240,255,0.08);
+      --shadow-md: 0 18px 50px rgba(255,43,214,0.12);
+      --content-wide: 1200px;
+      --font-display: 'Orbitron', 'Arial', sans-serif;
+      --font-body: 'Inter', 'Arial', sans-serif;
+      --transition: 220ms cubic-bezier(.16,1,.3,1);
+    }
+    *,:before,:after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    body{min-height:100vh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:
+      radial-gradient(circle at top left, rgba(34,240,255,.18), transparent 28%),
+      radial-gradient(circle at top right, rgba(255,43,214,.14), transparent 26%),
+      linear-gradient(180deg, #06060a 0%, #0a0b11 55%, #06070b 100%);
+      color:var(--color-text)}
+    img,svg{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;border:none;background:none;cursor:pointer}
+    .container{width:min(calc(100% - 2rem), var(--content-wide));margin-inline:auto}
+    .skip-link{position:absolute;left:-999px;top:auto}.skip-link:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.75rem 1rem;z-index:999}
+    .site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(7,7,11,.68);border-bottom:1px solid var(--color-border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) 0;gap:var(--space-4)}
+    .brand{display:flex;align-items:center;gap:var(--space-3);font-family:var(--font-display);font-size:var(--text-sm);letter-spacing:.16em;text-transform:uppercase}
+    .brand-mark{width:2.7rem;height:2.7rem;border-radius:14px;border:1px solid rgba(34,240,255,.4);display:grid;place-items:center;background:linear-gradient(135deg, rgba(34,240,255,.14), rgba(255,43,214,.14));box-shadow:var(--shadow-sm)}
+    .brand-mark svg{width:1.4rem;height:1.4rem}
+    .nav-links{display:flex;gap:var(--space-5);font-size:var(--text-sm);color:var(--color-text-muted)}
+    .nav-links a:hover{color:var(--color-primary)}
+    .hero{padding:clamp(4rem, 8vw, 8rem) 0 var(--space-16)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-10);align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1rem;border:1px solid rgba(34,240,255,.24);background:rgba(34,240,255,.08);border-radius:999px;color:var(--color-primary);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.14em}
+    h1,h2,h3{line-height:1.05}
+    h1{font-family:var(--font-display);font-size:var(--text-3xl);text-transform:uppercase;letter-spacing:.04em;max-width:10ch;text-shadow:0 0 18px rgba(34,240,255,.25)}
+    .lead{margin-top:var(--space-6);max-width:58ch;color:var(--color-text-muted);font-size:var(--text-lg)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.95rem 1.35rem;border-radius:999px;font-weight:700;transition:transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition)}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg, var(--color-primary), #31b7ff);color:#03131a;box-shadow:0 0 0 1px rgba(34,240,255,.18),0 12px 30px rgba(34,240,255,.22)}
+    .btn-secondary{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:var(--color-text)}
+    .hero-card{position:relative;min-height:620px;border-radius:calc(var(--radius-xl) + .25rem);overflow:hidden;border:1px solid rgba(255,255,255,.12);background:var(--color-surface);box-shadow:var(--shadow-md)}
+    .hero-card img{width:100%;height:100%;object-fit:cover}
+    .hero-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(5,8,18,.02), rgba(5,8,18,.28) 50%, rgba(5,8,18,.72) 100%)}
+    .floating-stats{position:absolute;left:1rem;right:1rem;bottom:1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);z-index:2}
+    .stat{padding:1rem;border-radius:1rem;background:rgba(10,11,17,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
+    .stat strong{display:block;font-size:var(--text-lg);color:var(--color-primary)}
+    .stat span{display:block;color:var(--color-text-muted);font-size:var(--text-xs)}
+    section{padding:clamp(3.5rem, 6vw, 6rem) 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-6);margin-bottom:var(--space-8)}
+    .section-head h2{font-family:var(--font-display);font-size:var(--text-2xl);text-transform:uppercase}
+    .section-head p{max-width:54ch;color:var(--color-text-muted)}
+    .grid-3,.offers,.trainers,.contact-grid{display:grid;gap:var(--space-5)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .card{padding:var(--space-6);background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));border:1px solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
+    .card h3{font-size:var(--text-lg);margin-bottom:.75rem}
+    .card p,.card li{color:var(--color-text-muted)}
+    .about-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:var(--space-8);align-items:center}
+    .about-image{border-radius:var(--radius-xl);overflow:hidden;min-height:540px;border:1px solid var(--color-border);box-shadow:var(--shadow-md)}
+    .about-image img{width:100%;height:100%;object-fit:cover}
+    .feature-list{display:grid;gap:var(--space-4);margin-top:var(--space-6)}
+    .feature-item{display:flex;gap:var(--space-4);padding:1rem 1.1rem;border-radius:1rem;background:rgba(34,240,255,.05);border:1px solid rgba(34,240,255,.13)}
+    .feature-icon{flex:0 0 2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,43,214,.14);color:var(--color-secondary);font-weight:800}
+    .offers{grid-template-columns:repeat(3,1fr)}
+    .price-card{position:relative;overflow:hidden}
+    .price-tag{display:inline-flex;margin-top:var(--space-4);padding:.45rem .85rem;border-radius:999px;background:rgba(184,255,44,.12);color:var(--color-lime);font-weight:700}
+    .price-card.popular{border-color:rgba(34,240,255,.4);box-shadow:0 0 0 1px rgba(34,240,255,.18),0 18px 40px rgba(34,240,255,.08)}
+    .price-card.popular:before{content:"Najczęściej wybierane";position:absolute;top:1rem;right:1rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#03131a;background:var(--color-primary);padding:.45rem .7rem;border-radius:999px}
+    .price-card ul{list-style:none;display:grid;gap:.65rem;margin-top:var(--space-5)}
+    .price-card li:before{content:"+";color:var(--color-primary);margin-right:.5rem}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
+    .step{padding:var(--space-5);border-radius:var(--radius-lg);background:linear-gradient(180deg, rgba(255,43,214,.08), rgba(34,240,255,.04));border:1px solid rgba(255,255,255,.08)}
+    .step-number{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:rgba(34,240,255,.16);color:var(--color-primary);font-weight:800;margin-bottom:var(--space-4)}
+    .trainers{grid-template-columns:repeat(4,1fr)}
+    .trainer-card{padding:var(--space-5);border-radius:var(--radius-xl);border:1px solid var(--color-border);background:rgba(255,255,255,.025)}
+    .trainer-card strong{display:block;font-size:var(--text-base);margin-bottom:.4rem}
+    .gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-auto-rows:240px;gap:var(--space-4)}
+    .gallery figure{position:relative;overflow:hidden;border-radius:var(--radius-xl);border:1px solid var(--color-border)}
+    .gallery figure:nth-child(1){grid-row:span 2}
+    .gallery img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.03)}
+    .contact-grid{grid-template-columns:.95fr 1.05fr}
+    .contact-list{display:grid;gap:var(--space-4);margin-top:var(--space-6)}
+    .contact-item{padding:1rem 1.1rem;border:1px solid rgba(255,255,255,.08);border-radius:1rem;background:rgba(255,255,255,.02)}
+    .contact-form{display:grid;gap:var(--space-4)}
+    .field{display:grid;gap:.55rem}
+    .field label{font-size:var(--text-sm);font-weight:600}
+    .field input,.field textarea{width:100%;padding:1rem 1rem;border-radius:1rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--color-text);min-height:52px}
+    .field textarea{min-height:150px;resize:vertical}
+    footer{padding:var(--space-8) 0 var(--space-12);color:var(--color-text-faint)}
+    .footer-row{display:flex;justify-content:space-between;gap:var(--space-4);border-top:1px solid rgba(255,255,255,.08);padding-top:var(--space-6)}
+    .accent{color:var(--color-primary)}
+    @media (max-width: 1100px){
+      .hero-grid,.about-wrap,.contact-grid,.offers,.grid-3,.trainers,.process,.gallery{grid-template-columns:1fr 1fr}
+      .hero-card{min-height:540px}
+      .gallery figure:nth-child(1){grid-row:span 1}
+    }
+    @media (max-width: 760px){
+      .nav{align-items:flex-start;flex-direction:column}
+      .nav-links{flex-wrap:wrap;gap:var(--space-3)}
+      .hero-grid,.about-wrap,.contact-grid,.offers,.grid-3,.trainers,.process,.gallery{grid-template-columns:1fr}
+      .hero-card{min-height:420px}
+      .floating-stats{grid-template-columns:1fr}
+      .section-head,.footer-row{flex-direction:column;align-items:flex-start}
+      h1{max-width:100%}
+    }
+    @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#start" class="brand" aria-label="FakeShootingCoach - strona główna">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16"></path><path d="M12 4v16"></path><circle cx="12" cy="12" r="7"></circle>
+          </svg>
+        </span>
+        <span>FakeShootingCoach</span>
+      </a>
+      <nav class="nav-links" aria-label="Nawigacja główna">
+        <a href="#o-mnie">O mnie</a>
+        <a href="#oferta">Oferta</a>
+        <a href="#wspolpraca">Współpraca</a>
+        <a href="#trenerzy">Trenerzy</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="start">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Nowoczesny coaching strzelecki</span>
+          <h1>FakeShootingCoach</h1>
+          <p class="lead">Zaopiekujemy się Tobą, pomożemy wejść na wyższy poziom i zbudować pewność na osi. Strona została przygotowana jako autorska realizacja inspirowana zakresem stron treningowych, ale z własnym językiem, własnym układem i własną oprawą wizualną. </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#oferta">Zobacz ofertę</a>
+            <a class="btn btn-secondary" href="#kontakt">Umów kontakt</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="./assets/hero-main.jpg" alt="Zawodniczka podczas treningu strzeleckiego z trenerem" width="768" height="1280" loading="eager" />
+          <div class="floating-stats">
+            <div class="stat"><strong>Pistolet</strong><span>Pneumatyczny, sportowy, szybki</span></div>
+            <div class="stat"><strong>Neonowy styl</strong><span>Nowoczesny, dynamiczny, wyrazisty</span></div>
+            <div class="stat"><strong>Kontakt</strong><span>Szybki start współpracy i konsultacji</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="o-mnie">
+      <div class="container about-wrap">
+        <div class="about-image">
+          <img src="./assets/hero-side.jpg" alt="Zawodniczka w trakcie oddawania strzału na osi" width="768" height="1280" loading="lazy" />
+        </div>
+        <div>
+          <div class="section-head" style="margin-bottom: 1.5rem;">
+            <div>
+              <span class="eyebrow">O projekcie</span>
+              <h2>O mnie</h2>
+            </div>
+          </div>
+          <p>FakeShootingCoach to marka zbudowana wokół nowoczesnego podejścia do treningu strzeleckiego, pracy nad techniką oraz stopniowego budowania pewności zawodnika. Strona jest przygotowana w mocnym, neonowym klimacie i stawia na energię, czytelność oraz szybkie przejście od pierwszego wrażenia do kontaktu.</p>
+          <div class="feature-list">
+            <div class="feature-item"><div class="feature-icon">01</div><div><strong>Technika i progres</strong><p>Skupienie na jakości ruchu, powtarzalności i lepszym czuciu pracy na stanowisku.</p></div></div>
+            <div class="feature-item"><div class="feature-icon">02</div><div><strong>Atmosfera pracy</strong><p>Dla osób gotowych wyjść ze strefy komfortu i pracować nad realnym rozwojem.</p></div></div>
+            <div class="feature-item"><div class="feature-icon">03</div><div><strong>Wizerunek premium</strong><p>Nowoczesna prezentacja oferty, trenerów, cennika i danych kontaktowych w jednym miejscu.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dla-kogo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Dla kogo</span>
+            <h2>Dla ambitnych</h2>
+          </div>
+          <p>Ta oferta jest kierowana do osób, które nie boją się wyzwań, chcą ciężko pracować i zależy im na wejściu na wyższy poziom w świecie strzeleckim.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><h3>Początkujący</h3><p>Dla osób, które chcą wejść w trening pod opieką i od początku budować dobre nawyki.</p></article>
+          <article class="card"><h3>Średniozaawansowani</h3><p>Dla zawodników, którzy chcą poprawić technikę, pewność i powtarzalność na osi.</p></article>
+          <article class="card"><h3>Nastawieni na wynik</h3><p>Dla tych, którzy szukają mocniejszego bodźca treningowego i chcą wyróżnić się charakterem pracy.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="oferta">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Oferta</span>
+            <h2>Pakiety treningowe</h2>
+          </div>
+          <p>Zakres obejmuje pistolety pneumatyczne, sportowe i szybkie oraz konsultacje techniczne, grupowe i indywidualne. Cennik został wpisany zgodnie z przekazanymi danymi użytkownika.</p>
+        </div>
+        <div class="offers">
+          <article class="card price-card">
+            <h3>Trening grupowy online</h3>
+            <p>Grupa do 100 osób, wspólna praca nad techniką, rytmem i przygotowaniem do kolejnych jednostek.</p>
+            <span class="price-tag">69 zł / trening</span>
+            <ul>
+              <li>Wspólna analiza podstaw.</li>
+              <li>Elementy techniki i koncentracji.</li>
+              <li>Format grupowy online.</li>
+            </ul>
+          </article>
+          <article class="card price-card popular">
+            <h3>Konsultacja techniczna</h3>
+            <p>Praca nad detalami, ustawieniem i swobodą wykonywania elementów treningowych w spokojnym tempie.</p>
+            <span class="price-tag">123 zł</span>
+            <ul>
+              <li>Ocena bieżącej techniki.</li>
+              <li>Wskazanie kluczowych błędów.</li>
+              <li>Plan dalszego doskonalenia.</li>
+            </ul>
+          </article>
+          <article class="card price-card">
+            <h3>Obróbka kolby</h3>
+            <p>Korekta dopasowania i wygody użytkowania sprzętu pod styl pracy zawodnika.</p>
+            <span class="price-tag">67 zł</span>
+            <ul>
+              <li>Dopasowanie do ręki.</li>
+              <li>Lepsza kontrola chwytu.</li>
+              <li>Wsparcie sprzętowe.</li>
+            </ul>
+          </article>
+          <article class="card price-card">
+            <h3>Trening japoński</h3>
+            <p>Autorski blok treningowy w nieszablonowej formule, przygotowany jako mocny element wyróżniający markę.</p>
+            <span class="price-tag">213 zł / godz.</span>
+            <ul>
+              <li>Praca indywidualna.</li>
+              <li>Nietypowy rytm sesji.</li>
+              <li>Mocny charakter oferty.</li>
+            </ul>
+          </article>
+          <article class="card price-card">
+            <h3>Trening 1 na 1</h3>
+            <p>Tydzień intensywnej współpracy z wybranym trenerem oraz dopasowanym planem działania.</p>
+            <span class="price-tag">2137 zł / tydzień</span>
+            <ul>
+              <li>Indywidualne podejście.</li>
+              <li>Priorytet na korektę techniki.</li>
+              <li>Stały kontakt w trakcie tygodnia.</li>
+            </ul>
+          </article>
+          <article class="card price-card">
+            <h3>Konkurencje</h3>
+            <p>Pistolet pneumatyczny, szybki i sportowy w jednej przejrzystej ofercie dla różnych poziomów zaawansowania.</p>
+            <span class="price-tag">Zakres pełny</span>
+            <ul>
+              <li>Pistolet pneumatyczny.</li>
+              <li>Pistolet sportowy.</li>
+              <li>Pistolet szybki.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wspolpraca">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Współpraca</span>
+            <h2>Jak to działa</h2>
+          </div>
+          <p>Współpraca została opisana w lekkim, autorskim stylu: najpierw diagnoza, potem uporządkowanie techniki, następnie praktyka i finalnie wejście na wyższy poziom działania.</p>
+        </div>
+        <div class="process">
+          <article class="step"><span class="step-number">1</span><h3>Rozpoznanie</h3><p>Sprawdzamy punkt startowy, sposób pracy i najważniejsze elementy wymagające uporządkowania.</p></article>
+          <article class="step"><span class="step-number">2</span><h3>Oczyszczenie techniki</h3><p>Usuwamy chaos z ruchu i zostawiamy tylko te nawyki, które realnie pomagają zawodnikowi.</p></article>
+          <article class="step"><span class="step-number">3</span><h3>Wzmocnienie</h3><p>Budujemy powtarzalność, pewność i lepsze czucie pozycji oraz sprzętu.</p></article>
+          <article class="step"><span class="step-number">4</span><h3>Wejście na poziom wyżej</h3><p>Przechodzisz do dalszej pracy z konkretnym planem i czytelnym kierunkiem rozwoju.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="osiagniecia">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Wizerunek i efekt</span>
+            <h2>Siła przekazu</h2>
+          </div>
+          <p>Ta sekcja wzmacnia stronę wizualnie i pozwala podkreślić sukces, aspiracje oraz sportowy charakter marki bez kopiowania referencyjnego serwisu.</p>
+        </div>
+        <div class="gallery">
+          <figure><img src="./assets/trophy.jpg" alt="Zawodniczka z pucharem po sukcesie sportowym" width="768" height="1280" loading="lazy"></figure>
+          <figure><img src="./assets/aim.jpg" alt="Ujęcie zawodniczki celującej w stronę tarczy" width="768" height="1280" loading="lazy"></figure>
+          <figure><img src="./assets/hero-main.jpg" alt="Trening strzelecki pod opieką trenera" width="768" height="1280" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="trenerzy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Zespół</span>
+            <h2>Lista trenerów</h2>
+          </div>
+          <p>Lista została ujęta zgodnie z nazwami przekazanymi przez użytkownika i przedstawiona jako część marki oraz współpracy treningowej.</p>
+        </div>
+        <div class="trainers">
+          <article class="trainer-card"><strong>Walter Coolmacycki</strong><p>Trening techniczny i wsparcie pracy podstawowej.</p></article>
+          <article class="trainer-card"><strong>Sławomir Bociek</strong><p>Budowanie rytmu i stabilności w jednostkach treningowych.</p></article>
+          <article class="trainer-card"><strong>Adrian Zanzberg</strong><p>Analiza pracy zawodnika i rozwój na wyższym poziomie.</p></article>
+          <article class="trainer-card"><strong>Cecylia Jones</strong><p>Wsparcie indywidualne oraz trening w formule 1 na 1.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Kontakt</span>
+          <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);text-transform:uppercase;margin-top:1rem;">Zrób pierwszy krok</h2>
+          <p class="lead" style="margin-top:1rem;font-size:var(--text-base);">Napisz, zadzwoń lub odezwij się na Instagramie i ustal, jaki wariant współpracy będzie najlepszy na start.</p>
+          <div class="contact-list">
+            <div class="contact-item"><strong>E-mail</strong><div><a href="mailto:FakeShootingCoach@hwdp.pl">FakeShootingCoach@hwdp.pl</a></div></div>
+            <div class="contact-item"><strong>Telefon</strong><div><a href="tel:+48667676776">667 676 776</a></div></div>
+            <div class="contact-item"><strong>Osoba kontaktowa</strong><div>Jan Robert Linder</div></div>
+            <div class="contact-item"><strong>Instagram</strong><div><a href="#">@fake shooting coach</a></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Formularz kontaktowy</h3>
+          <p style="margin-top:.5rem; color: var(--color-text-muted);">Wersja demonstracyjna formularza do szybkiego kontaktu.</p>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Wiadomość została zapisana w wersji demonstracyjnej.');">
+            <div class="field"><label for="name">Imię</label><input id="name" name="name" type="text" placeholder="Twoje imię" required></div>
+            <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="Twój e-mail" required></div>
+            <div class="field"><label for="msg">Wiadomość</label><textarea id="msg" name="msg" placeholder="Napisz, czego potrzebujesz"></textarea></div>
+            <button class="btn btn-primary" type="submit">Wyślij zgłoszenie</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <p>© 2026 <span class="accent">FakeShootingCoach</span>. Nowoczesna strona w stylistyce neon sport.</p>
+      <p>Autorski projekt wizualny przygotowany na bazie wskazówek użytkownika.</p>
+    </div>
+  </footer>
+</body>
+</html>
